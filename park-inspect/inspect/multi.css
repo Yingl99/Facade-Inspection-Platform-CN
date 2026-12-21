@@ -1,0 +1,14 @@
+#top{gap:clamp(8px,1.6vw,30px)}
+#parkHome{color:#38569f;background:#edf3ff}
+#switchB{background:#fff;color:#192f65;border:0;font-size:17px;font-weight:700;padding:6px 2px}
+#top .brand{gap:4px}
+#primary{gap:2px}
+#top #primary button{padding:0 clamp(7px,.85vw,17px)}
+.ledgerRow{width:100%;padding:14px 0;border-bottom:1px solid #e8edf2;display:grid;grid-template-columns:auto 1fr auto;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.ledgerRow span,.ledgerRow small{font-size:12px;font-weight:500;color:#64738a}
+.ledgerRow b{padding-left:6px}
+.ledgerRow+.actions{margin-top:18px}
+@media (max-width:1120px){#top #primary svg{display:none}#switchB{font-size:15px}#top .end{gap:2px}}
+@media (max-width:950px){#top #back{display:none}}
+@media (max-width:590px){#top #primary button{padding:0 3px;font-size:13px}#top #parkHome{padding:0 5px;gap:1px}#top .brand{gap:0}#top #tour{padding:0 8px}}
+@media (max-width:380px){#top #tour svg{display:none}#top #primary button{font-size:12px}}

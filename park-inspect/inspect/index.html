@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; connect-src 'none'; object-src 'none'; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>示例楼 · 建筑外立面巡检 | 示例园区</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="multi.css"><link rel="stylesheet" href="editor.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><button id="parkHome" title="返回园区"><i data-icon="left"></i>园区</button><select aria-label="切换楼栋" id="switchB"></select></div>
+  <nav id="primary" aria-label="工作区">
+    <button id="inspect" class="on" aria-pressed="true"><i data-icon="scan"></i>病害检查</button>
+    <button id="compare"><i data-icon="build"></i>楼栋对照</button>
+    <button id="library"><i data-icon="camera"></i>影像图库</button><button id="summary"><i data-icon="grid"></i>成果总览</button>
+  </nav>
+  <div class="end">
+    <button id="tour" class="blue"><i data-icon="play"></i>自动巡览</button>
+    <button id="back" class="border"><i data-icon="layers"></i>返回全楼</button>
+    <button id="full" title="全屏展示" aria-label="全屏展示"><i data-icon="full"></i></button>
+    <button id="more" aria-expanded="false" title="更多工具" aria-label="更多工具"><i data-icon="more"></i></button>
+  </div>
+  <div id="tools" hidden class="float">
+    <button id="ledger"><i data-icon="list"></i>巡检台账与导出</button><button data-old="list" hidden><i data-icon="list"></i>病害台账与导出</button>
+    <button id="backup"><i data-icon="down"></i>备份巡检数据</button>
+    <button id="restore"><i data-icon="up"></i>恢复巡检数据</button>
+    <button id="about"><i data-icon="info"></i>项目与数据说明</button>
+  </div>
+  <input type="file" accept=".json" hidden id="infile">
+</header>
+<main>
+ <section id="stage" aria-label="示例楼三维模型">
+   <div id="viewport">
+     <canvas id="building" aria-label="可旋转的 示例楼合成贴图简模"></canvas>
+     <svg id="patch" aria-hidden="true"><path/></svg>
+     <div id="markers"></div>
+   </div>
+   <section id="panel" class="float" aria-label="病害记录">
+     <button id="fold" aria-expanded="true">病害记录 <b id="count">8</b><i data-icon="chev"></i></button>
+     <div id="drawer">
+       <div class="select"><select id="filter" aria-label="按部位筛选记录"></select></div>
+       <div id="items"></div>
+     </div>
+   </section>
+   <div id="compass" aria-label="指北针">
+     <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#ffffffda" stroke="#a9bcca"/><circle cx="30" cy="30" r="23" fill="none" stroke="#acc0cd" stroke-width="2" stroke-dasharray="1 5.02"/>
+     <g id="needle"><path d="M30 8L21 34 30 29 39 34Z" fill="#26436c"/><path d="M30 52L21 34 30 29 39 34Z" fill="#94aabb"/></g></svg>北
+   </div>
+   <div id="controls" class="float">
+      <button id="home" aria-label="全楼视图" title="全楼视图"><i data-icon="cube"></i></button>
+      <button id="focus" aria-label="近看病害位置" title="近看病害位置"><i data-icon="focus"></i></button>
+      <button id="pins" aria-label="显示或隐藏标记" title="显示或隐藏标记" aria-pressed="true"><i data-icon="pin"></i></button>
+      <button id="in" aria-label="放大模型" title="放大模型"><i data-icon="plus"></i></button>
+      <button id="out" aria-label="缩小模型" title="缩小模型"><i data-icon="minus"></i></button>
+   </div>
+   <div id="legend"><span></span>位置示意 <em>·</em> 演示简模</div>
+   <div id="orient" class="float" role="group" aria-label="观察方向"></div>
+   <div id="playing" class="float" hidden><span></span><button id="stop" aria-label="退出自动巡览"><i data-icon="x"></i></button></div>
+ </section>
+ <aside id="evidence" aria-label="照片与复核">
+   <div class="tabbar"><nav id="tabs" aria-label="证据视角"></nav>
+    <div class="step"><button id="prev" aria-label="上一条记录" title="上一条记录"><i data-icon="left"></i></button><button id="next" aria-label="下一条记录" title="下一条记录"><i data-icon="right"></i></button></div></div>
+   <button id="locator" class="photo" title="查看楼栋定位全景">
+     <svg id="aerial" preserveAspectRatio="xMidYMid slice"></svg>
+     <span class="overlay">楼栋定位</span><span class="at"><i data-icon="expand"></i></span>
+   </button>
+   <section id="detail" class="photo">
+     <canvas id="closeup" aria-label="可拖动缩放的航拍原片"></canvas>
+     <span class="overlay" id="sourceLabel">标注局部</span>
+     <button class="at" id="enlarge" aria-label="放大查看照片" title="放大查看照片"><i data-icon="expand"></i></button>
+     <span id="filename"></span>
+   </section>
+   <div id="photoTools" class="bar"></div>
+   <section id="facts" aria-label="记录属性"></section>
+ </aside>
+ <aside id="comparePanel" hidden>
+   <h2><i data-icon="build"></i>示例园区 <span>示例楼</span></h2>
+   <nav id="angles" aria-label="楼栋视角"></nav>
+   <div id="pair"></div>
+   <div id="compareText"></div>
+ </aside>
+</main>
+<dialog id="pop"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../catalog.js"></script>
+<script src="building.js"></script><script src="editor.js"></script>
+<script src="model.js"></script>
+<script src="evidence.js"></script>
+<script src="geometry.js"></script>
+<script src="storage.js"></script>
+<script src="app.js"></script>
+</body></html>
