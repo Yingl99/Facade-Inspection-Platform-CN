@@ -1,0 +1,175 @@
+.gallery {
+  background: var(--bg, #0a111c);
+  color: var(--text, #edf4fa);
+  overflow: auto;
+  min-height: 0;
+}
+.gallery .gal-content {
+  margin: auto;
+  max-width: 1680px;
+  padding: 24px clamp(16px, 3vw, 48px) 42px;
+  font-size: 14px;
+}
+.gallery .gal-heading, .gallery .gal-tools, .gallery .gal-line,
+.gallery .gal-filters, .gallery .gal-detail, .gallery .gal-pages,
+.gallery .gal-folder, .gallery .gal-search, .gallery .gal-groups {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gallery .gal-heading, .gallery .gal-tools, .gallery .gal-line, .gallery .gal-detail {
+  justify-content: space-between;
+}
+.gallery .gal-heading, .gallery .gal-tools, .gallery .gal-line { flex-wrap: wrap }
+.gallery .gal-content [hidden] { display: none }
+.gallery .gal-content h2 {
+  font-size: 22px;
+  margin: 0 0 6px;
+  letter-spacing: .04em;
+}
+.gallery .gal-content p, .gallery .gal-count, .gallery .gal-pages span,
+.gallery .gal-empty, .gallery .gal-detail { color: var(--muted, #94a8bd) }
+.gallery .gal-content p { line-height: 1.65; margin: 0 }
+.gallery .gal-content button, .gallery .gal-content select, .gallery .gal-content input {
+  font: inherit;
+  box-sizing: border-box;
+}
+.gallery .gal-content :focus-visible { outline: 2px solid var(--accent, #53decd); outline-offset: 2px }
+.gallery .gal-content button:disabled { opacity: .45; cursor: default }
+.gallery .gal-folder, .gallery .gal-pages button, .gallery .gal-content select, .gallery .gal-search {
+  background: var(--panel, #121e2c);
+  border: 1px solid var(--line, #253445);
+  border-radius: 7px;
+  padding: 0 13px;
+  height: 38px;
+  color: inherit;
+}
+.gallery .gal-content select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' stroke='%2394a8bd' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+.gallery .gal-content option { background: #121e2c; color: #edf4fa }
+.gallery .gal-folder, .gallery .gal-detail .gal-tag, .gallery .gal-add, .gallery .gal-message {
+  color: var(--accent, #53decd);
+}
+.gallery .gal-message:not(:empty) { margin-top: 10px }
+.gallery .gal-folder:hover, .gallery .gal-pages button:enabled:hover, .gallery .gal-search:focus-within {
+  border-color: var(--accent, #53decd);
+}
+.gallery .gal-tools {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line, #253445);
+}
+.gallery .gal-groups {
+  background: var(--panel, #121e2c);
+  border-radius: 8px;
+  gap: 2px;
+  padding: 3px;
+}
+.gallery .gal-groups button {
+  border-radius: 6px;
+  color: var(--muted, #94a8bd);
+  padding: 7px 13px;
+  gap: 0;
+}
+.gallery .gal-groups button span { margin-left: 7px; font-variant-numeric: tabular-nums }
+.gallery .gal-groups button:hover { color: var(--text, #edf4fa) }
+.gallery .gal-groups button[aria-pressed="true"] {
+  color: var(--accent, #53decd);
+  background: #1a3b43;
+}
+.gallery .gal-search { color: var(--muted, #94a8bd); width: clamp(230px, 20vw, 325px); box-sizing: border-box }
+.gallery .gal-search input {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--text, #edf4fa);
+}
+.gallery .gal-search input:focus-visible { outline: none }
+.gallery .gal-search input::placeholder { color: var(--muted, #94a8bd) }
+.gallery .gal-line { padding: 14px 0 }
+.gallery .gal-pages button, .gallery .gal-pages select { height: 32px }
+.gallery .gal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.gallery .gal-card {
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line, #253445);
+  background: var(--panel, #121e2c);
+  overflow: hidden;
+  transition: border-color .15s;
+}
+.gallery .gal-card:hover, .gallery .gal-card:focus-within { border-color: #4d848a }
+.gallery .gal-preview {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  background: #0c1621;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.gallery .gal-preview:focus-visible { outline-offset: -2px }
+.gallery .gal-preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gallery .gal-box {
+  position: absolute;
+  pointer-events: none;
+  outline: 2px solid #ff9633;
+  background: #fe8a1712;
+  box-shadow: 0 0 1px 1px #642a12;
+}
+.gallery .gal-side {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 5px;
+  background: #09121ed6;
+  padding: 4px 9px;
+  color: #fff;
+  font-size: 13px;
+}
+.gallery .gal-status { color: var(--muted, #94a8bd) }
+.gallery .gal-info { padding: 13px 15px 10px }
+.gallery .gal-title, .gallery .gal-detail span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.gallery .gal-title { font-variant-numeric: tabular-nums; line-height: 1.6 }
+.gallery .gal-detail { font-size: 13px; margin-top: 6px }
+.gallery .gal-add { flex: none; padding: 5px 0; font-size: 14px }
+.gallery .gal-add:enabled:hover { text-decoration: underline; text-underline-offset: 3px }
+.gallery .gal-empty { grid-column: 1/-1; text-align: center; padding: 64px 0 }
+@media (max-width: 1230px) {
+  .gallery .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 940px) {
+  .gallery .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .gallery .gal-filters { width: 100% }
+  .gallery .gal-search { flex: 1; min-width: 0 }
+}
+@media (max-width: 640px) {
+  .gallery .gal-grid { grid-template-columns: minmax(0, 1fr) }
+  .gallery .gal-content { padding-top: 17px }
+  .gallery .gal-groups { width: 100% }
+  .gallery .gal-groups button { flex: 1; padding: 6px 2px; flex-direction: column }
+  .gallery .gal-groups button span { display: block; margin: 2px 0 0; font-size: 13px }
+  .gallery .gal-pages { gap: 7px }
+  .gallery .gal-line { flex-direction: column; align-items: flex-start }
+  .gallery .gal-pages button { padding: 0 10px }
+  .gallery .gal-filters { flex-wrap: wrap }
+  .gallery .gal-search { min-width: min(215px, 100%) }
+}

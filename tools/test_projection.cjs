@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {project,rankViews,warp}=require('./projection.cjs');
+const camera={width:100,height:100,focal:50};
+const row=[null,0,0,1,1,0,0];
+const face=[[-1,5,2],[1,5,2],[1,5,0],[-1,5,0]];
+assert.deepEqual(project(row,[0,5,1],camera),[50,50,5]);
+assert.equal(project(row,[0,-1,1],camera),null);
+assert.equal(project([null,null,0,1,1,0,0],[0,5,1],camera),null);
+const far=[null,0,-5,1,1,0,0];
+const ranked=rankViews([far,row],face,camera);
+assert.deepEqual(ranked.map(x=>x.slice(0,2)),[[1,400],[0,100]]);
+const rgb=Buffer.from([0,0,0,100,0,0,0,100,0,100,100,100]);
+assert.deepEqual([...warp(rgb,2,2,1,1,[[0,0],[1,0],[1,1],[0,1]])],[50,50,25]);
+assert.throws(()=>warp(rgb,2,2,1,1,[[0,0],[0,0],[0,0],[0,0]]));
+console.log('投影、视图排序与透视校正测试通过。');

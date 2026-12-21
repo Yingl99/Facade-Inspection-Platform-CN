@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; connect-src 'none'; style-src 'self' 'unsafe-inline' file:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>演示园区 · 示例楼 | 外立面巡检平台</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none"><path d="m3 9 17-8 17 8-17 8z" fill="#81f5de"/><path d="m3 12 15 7v19L3 30z" fill="#2fbdb6"/><path d="m22 19 15-7v6l-10 5v11l-5 3zM30 25l7-3v8l-7 3z" fill="#67e8dd"/></svg><b>外立面巡检平台</b></div>
+ <nav><button data-tab="model" class="on"><i data-ic="cube"></i>三维巡检</button><button data-tab="list"><i data-ic="list"></i>病害台账</button><button data-tab="photos"><i data-ic="images"></i>航拍图库</button></nav>
+ <div class="tools"><button id="help" title="数据说明"><i data-ic="info"></i><span>数据说明</span></button><button id="export" class="outline"><i data-ic="download"></i>导出台账</button></div>
+</header>
+<main id="model">
+ <section id="scene">
+  <canvas id="view" aria-label="拖动旋转简模，滚轮缩放，右键拖动平移"></canvas>
+  <div class="identity"><h1>演示园区 <span>/</span> 示例楼</h1><div id="subtitle"></div></div>
+  <div id="compass"><b>北</b><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#101c29bb" stroke="#62778b"/><path d="M22 5 16 23 22 21 28 23Z" fill="#73e7db"/><path d="M22 39 16 23 22 21 28 23Z" fill="#73889a"/></svg></div>
+  <div id="markers"></div>
+  <div id="switches"><button id="aerial" title="航拍全景"><i data-ic="camera"></i>航拍全景</button><button id="cloudbtn"><i data-ic="cloud"></i>接入点云</button><button id="mode" hidden></button></div>
+  <section id="toolbar" class="float">
+   <button id="home" title="重置视角" aria-label="重置视角"><i data-ic="home"></i></button>
+   <button id="plus" title="放大" aria-label="放大"><i data-ic="plus"></i></button>
+   <button id="minus" title="缩小" aria-label="缩小"><i data-ic="minus"></i></button>
+   <button id="pins" title="显示或隐藏标记" aria-label="显示或隐藏标记"><i data-ic="pin"></i></button>
+   <button id="expand" title="展开视图" aria-label="展开视图"><i data-ic="expand"></i></button>
+  </section>
+  <div id="faces" class="float"></div>
+  <div id="scenefoot"><span id="instructions">拖动旋转　·　滚轮缩放　·　右键平移</span><span id="summary"></span></div>
+  <div id="picktip" hidden>请点选对应位置 <button id="cancelpick">取消</button></div>
+ </section>
+ <aside id="details"></aside>
+</main>
+<section id="list" hidden></section><section id="photos" hidden></section>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="records.js"></script><script src="cloud.js"></script><script src="pointview.js"></script>
+<script src="scene.js"></script><script src="gallery.js"></script><script src="app.js"></script>
+</body></html>
+

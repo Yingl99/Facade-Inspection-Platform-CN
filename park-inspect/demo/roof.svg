@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4032" height="3024" viewBox="0 0 800 600">
+<defs><pattern id="deck" width="36" height="50" patternUnits="userSpaceOnUse"><rect width="36" height="50" fill="#d1d9df"/><path d="M0 0V50" stroke="#a4b3bd" stroke-width="4"/></pattern></defs>
+<rect x="10" y="10" width="780" height="580" fill="url(#deck)" stroke="#95a5b1" stroke-width="20"/>
+<path d="M120 180h120v60H120zM560 360h120v60H560z" fill="#8b9ba9" stroke="#f7fbff" stroke-width="8"/>
+</svg>

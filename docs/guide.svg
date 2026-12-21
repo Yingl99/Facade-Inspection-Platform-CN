@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="484" viewBox="0 0 1160 484" role="img" aria-labelledby="title desc">
+<title id="title">北楼示例与四点对照选点顺序</title>
+<desc id="desc">左图标出北楼。右图标出南立面的橙色色块及围绕它的四个窗框角点，按左上、右上、右下、左下的顺序在两张图中各点一次。</desc>
+<defs>
+
+  <pattern id="lawn" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#b0d5b4"/><path d="M0 18H36M18 0V36" stroke="#9ccba3"/></pattern>
+  <pattern id="roof" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#e9f0f5"/><path d="M0 0V30" stroke="#b2c7cd" stroke-width="4"/></pattern>
+  <pattern id="grove" width="70" height="76" patternUnits="userSpaceOnUse"><circle cx="34" cy="38" r="28" fill="#62997c"/><circle cx="29" cy="32" r="22" fill="#8ab38b"/></pattern>
+
+
+  <linearGradient id="pane" x2="1" y2="1"><stop stop-color="#9bc9e0"/><stop offset="1" stop-color="#344f6a"/></linearGradient>
+  <pattern id="row" width="200" height="150" patternUnits="userSpaceOnUse">
+    <rect width="200" height="150" fill="#e0e5e3"/>
+    <rect x="25" y="28" width="150" height="92" stroke="#527c95" fill="url(#pane)" stroke-width="8"/>
+    <path d="M100 30v90M25 60H175" stroke="white" stroke-width="4"/>
+    <path d="M0 140H200" stroke="#527c95" stroke-width="12"/>
+  </pattern>
+
+<clipPath id="crop"><rect width="480" height="360" rx="10"/></clipPath>
+</defs>
+<rect width="1160" height="484" fill="#f2f6fb" rx="16"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#142b46">
+<g font-size="25" font-weight="700">
+<text x="40" y="47">在园区图中选择北楼</text>
+<text x="640" y="47">四点对照时按顺时针选点</text>
+</g>
+<g transform="translate(40 70)" clip-path="url(#crop)">
+<g transform="scale(.3)">
+<rect width="1600" height="1200" fill="url(#lawn)"/>
+<path d="M0 560H1600M800 560V1200M130 0V1200M1470 0V1200" stroke="#758790" fill="none" stroke-width="90"/>
+<path d="M0 560H1600M800 560V1200M130 0V1200M1470 0V1200" stroke="#fff" stroke-dasharray="22 14" fill="none" stroke-width="4"/>
+<circle cx="800" cy="560" r="88" fill="#758790"/><circle cx="800" cy="560" r="42" fill="#76a88e" stroke="white" stroke-width="4"/>
+<path d="M210 78h280v380H210zM1115 78h280v380h-280zM638 680h70v365h-70zM900 680h70v365h-70z" fill="url(#grove)"/>
+<g stroke="#497085" fill="url(#roof)" stroke-width="10"><rect x="540" y="160" width="520" height="280"/><rect x="980" y="670" width="340" height="400"/><rect x="240" y="690" width="380" height="350"/></g></g>
+<rect x="162" y="48" width="156" height="84" rx="2" fill="#225ed3" fill-opacity=".15" stroke="#194fb6" stroke-width="4"/>
+<rect x="192" y="68" width="96" height="44" rx="22" fill="#1645aa"/>
+<g font-size="22" text-anchor="middle" font-weight="700"><text x="240" y="98" fill="white">北楼</text><text x="129" y="267">西楼</text><text x="345" y="269">东楼</text></g>
+</g>
+<g transform="translate(640 70)" clip-path="url(#crop)">
+<g transform="scale(.6)">
+<rect width="800" height="600" fill="url(#row)"/>
+<rect x="360" y="484" width="80" height="116" fill="#293e4a" stroke="#527c95" stroke-width="6"/>
+<path d="M389 270l18 4 5 44-20 13-6-33z" fill="#cd692e"/></g>
+<path d="M135 106.8H345V252H135Z" fill="none" stroke="white" stroke-width="6"/>
+<path d="M135 106.8H345V252H135Z" fill="none" stroke="#1645aa" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M-8 -6 L2 0 -8 6" fill="none" stroke="#1645aa" stroke-width="4" transform="translate(240 106.8) rotate(0)"/><path d="M-8 -6 L2 0 -8 6" fill="none" stroke="#1645aa" stroke-width="4" transform="translate(345 179.4) rotate(90)"/><path d="M-8 -6 L2 0 -8 6" fill="none" stroke="#1645aa" stroke-width="4" transform="translate(240 252) rotate(180)"/><path d="M-8 -6 L2 0 -8 6" fill="none" stroke="#1645aa" stroke-width="4" transform="translate(135 179.4) rotate(270)"/>
+<rect x="220.8" y="151.2" width="38.4" height="57.6" fill="none" stroke="#b83c01" stroke-width="3"/>
+<g transform="translate(135 106.8)"><circle r="18" fill="#1645aa" stroke="white" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="white">1</text></g>
+<g transform="translate(345 106.8)"><circle r="18" fill="#1645aa" stroke="white" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="white">2</text></g>
+<g transform="translate(345 252)"><circle r="18" fill="#1645aa" stroke="white" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="white">3</text></g>
+<g transform="translate(135 252)"><circle r="18" fill="#1645aa" stroke="white" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="white">4</text></g>
+
+</g>
+<path d="M547 249h62m-17 -17 17 17 -17 17" fill="none" stroke="#1645aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-size="19" fill="#334e6a">
+<text x="40" y="463">选择 D900，查看南立面窗间墙的橙色色块。</text>
+<text x="640" y="463">先点原片，再在贴图上按同样顺序点四个角。</text>
+</g>
+</g></svg>

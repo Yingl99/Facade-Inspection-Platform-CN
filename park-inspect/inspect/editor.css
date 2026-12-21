@@ -1,0 +1,168 @@
+/* 独立巡检编辑器。外层固定按钮，内容区在窄屏和软键盘出现时滚动。 */
+dialog.park-editor {
+  width: min(1180px, 96vw);
+  max-height: 95dvh;
+  overflow: hidden;
+  margin: auto;
+  color: var(--ink);
+}
+.park-editor .pe-form { display: flex; flex-direction: column; max-height: 95dvh; }
+.park-editor .pe-head, .park-editor .pe-label, .park-editor .pe-foot,
+.park-editor .pe-tools, .park-editor .pe-modes, .park-editor .pe-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.park-editor .pe-head, .park-editor .pe-foot {
+  flex: none;
+  padding: 11px 20px;
+  background: #fff;
+}
+.park-editor .pe-head { border-bottom: 1px solid var(--line); gap: 14px; }
+.park-editor h2 { font-size: 17px; white-space: nowrap; }
+.park-editor .pe-id {
+  border-radius: 5px;
+  padding: 4px 8px;
+  color: var(--blue);
+  background: #eef3ff;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.park-editor .pe-close { width: 34px; height: 34px; flex: none; margin-left: auto; background: #f1f4f8; font-size: 20px; color: #45566e; }
+.park-editor .pe-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(305px, 32%, 384px);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.park-editor .pe-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px;
+  background: #f3f6fa;
+  border-right: 1px solid var(--line);
+}
+.park-editor .pe-label { min-height: 24px; }
+.park-editor .pe-label strong { flex: none; font-size: 14px; }
+.park-editor .pe-label > span, .park-editor .pe-readout,
+.park-editor .pe-tip, .park-editor .pe-where, .park-editor .pe-feedback {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.park-editor .pe-name { margin-left: auto; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.park-editor .pe-view, .park-editor .pe-map {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-top: 8px;
+  background: #192b42;
+  color: #eff3fa;
+  border-radius: 9px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.park-editor .pe-view { flex: 1 0 260px; min-height: 260px; cursor: crosshair; }
+.park-editor .pe-panning { cursor: grab; }
+.park-editor .pe-panning:active { cursor: grabbing; }
+.park-editor .pe-layer { position: absolute; overflow: hidden; pointer-events: none; }
+.park-editor .pe-layer img, .park-editor .pe-plane img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.park-editor .pe-box {
+  position: absolute;
+  border: 2px solid #ff681e;
+  box-shadow: 0 0 0 1px #fff9, 0 0 0 50000px #0c192838;
+  pointer-events: none;
+}
+.park-editor .pe-tools { margin-top: 12px; gap: 4px; flex-wrap: wrap; }
+.park-editor .pe-modes { border: 1px solid #d1dbe8; border-radius: 8px; background: #fff; padding: 2px; gap: 1px; margin-right: auto; }
+.park-editor .pe-tools button {
+  min-height: 32px;
+  min-width: 33px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #40536c;
+}
+.park-editor .pe-modes button[aria-pressed=true] { background: var(--blue); color: white; }
+.park-editor .pe-tools .pe-minus, .park-editor .pe-tools .pe-plus { font-size: 17px; padding: 0; background: #fff; border: 1px solid var(--line); }
+.park-editor .pe-zoom { width: 50px; text-align: center; font-variant-numeric: tabular-nums; font-size: 12px; }
+.park-editor .pe-readout { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.park-editor .pe-size { color: #40536c; font-variant-numeric: tabular-nums; margin-right: auto; }
+.park-editor .pe-readout button, .park-editor .pe-unset { min-height: 28px; color: var(--blue); font-size: 12px; padding: 0 4px; }
+.park-editor .pe-tip { margin-top: 3px; }
+.park-editor .pe-fields { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; min-width: 0; }
+.park-editor label { display: block; line-height: 1.5; font-size: 13px; font-weight: 600; }
+.park-editor input, .park-editor textarea, .park-editor select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #cdd8e5;
+  height: auto;
+  min-height: 36px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.park-editor input:focus, .park-editor select:focus, .park-editor textarea:focus { border-color: var(--blue); outline: 3px solid #3656bd1f; outline-offset: 0; }
+.park-editor textarea { resize: vertical; min-height: 50px; }
+.park-editor input::placeholder, .park-editor textarea::placeholder { color: #7e8fa2; font-size: 13px; }
+.park-editor .pe-unset { margin-left: auto; }
+.park-editor .pe-map { height: clamp(125px, 19dvh, 174px); background: #e8eef5; color: var(--muted); margin: 5px 0; touch-action: auto; }
+.park-editor .pe-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: crosshair;
+  overflow: visible;
+}
+.park-editor .pe-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px #ff661e50, 0 1px 5px #6d2718;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.park-editor .pe-foot { border-top: 1px solid var(--line); justify-content: flex-end; }
+.park-editor .pe-feedback { margin-right: auto; overflow-wrap: anywhere; }
+.park-editor .pe-feedback.pe-warn { color: #ab480f; }
+.park-editor .pe-foot button { min-height: 37px; padding: 0 19px; }
+@media (max-height: 780px) {
+  .park-editor .pe-head, .park-editor .pe-foot { padding-block: 8px; }
+  .park-editor .pe-fields { padding-block: 12px; gap: 8px; }
+  .park-editor .pe-left { padding-block: 12px; }
+  .park-editor .pe-map { height: 125px; }
+}
+@media (max-width: 790px) {
+  .park-editor .pe-body { display: block; }
+  .park-editor .pe-head, .park-editor .pe-foot { padding: 9px 13px; gap: 8px; }
+  .park-editor h2 { font-size: 15px; }
+  .park-editor .pe-left { padding: 13px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .park-editor .pe-view { min-height: 0; flex: none; height: clamp(200px, 60vw, 390px); }
+  .park-editor .pe-fields { padding: 14px; gap: 13px; }
+  .park-editor .pe-map { height: clamp(145px, 45vw, 210px); }
+  .park-editor .pe-tools { gap: 3px; margin-top: 9px; }
+  .park-editor .pe-tools button { min-width: 29px; padding: 0 6px; }
+  .park-editor .pe-zoom { width: 42px; }
+  .park-editor .pe-foot button { padding: 0 13px; }
+  .park-editor .pe-readout { gap: 5px; }
+  .park-editor .pe-feedback { line-height: 1.35; }
+  .park-editor input, .park-editor textarea, .park-editor select { font-size: 16px; }
+}

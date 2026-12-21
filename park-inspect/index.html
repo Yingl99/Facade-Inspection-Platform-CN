@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; connect-src 'none'; object-src 'none'; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>示例园区 · 建筑外立面巡检</title>
+<link rel="icon" href="inspect/mark.svg">
+<link rel="stylesheet" href="park.css">
+</head>
+<body>
+<div id="campus">
+  <header>
+    <h1><img src="inspect/mark.svg" alt="">建筑外立面巡检</h1>
+    <nav><button class="on"><i data-icon="map"></i>园区总览</button><button id="album"><i data-icon="camera"></i>影像图库</button></nav>
+    <div class="end"><span class="offline"><i></i>离线示例</span>
+      <button class="border connect"><i data-icon="folder"></i><span>连接原片</span></button>
+      <button id="help" title="数据说明" aria-label="数据说明"><i data-icon="info"></i></button></div>
+  </header>
+  <main>
+    <section id="map" aria-label="园区楼栋分布图">
+      <div id="scene"><img src="demo/site.svg" alt="示例园区示意图" draggable="false"><svg id="roofs" viewBox="0 0 1600 1200" aria-label="楼栋轮廓"></svg></div>
+      <div id="labels"></div>
+      <div class="mapTitle"><i data-icon="layers"></i>园区总图<span>·</span>点击楼栋进入巡检</div>
+      <div class="compass">北<svg viewBox="0 0 24 24"><path d="M12 0 3 22 12 17 21 22Z" fill="#264dbc"/><path d="M12 0V17L21 22Z" fill="#859fe5"/></svg></div>
+      <div class="mapTools">
+        <button id="reset" title="回到全园" aria-label="回到全园"><i data-icon="focus"></i></button>
+        <button id="plus" title="放大" aria-label="放大园区"><i data-icon="plus"></i></button>
+        <button id="minus" title="缩小" aria-label="缩小园区"><i data-icon="minus"></i></button>
+      </div>
+      <div class="legend">虚构布局　·　演示用途</div>
+    </section>
+    <aside>
+      <div class="siteName"><div class="eyebrow">演示项目　/　合成数据</div><h2>示例园区</h2>
+      <div class="numbers"><div><b>3</b> 栋建筑</div><div><b>3</b> 个模型</div><div><b>16</b> 张示例图</div></div></div>
+      <div class="head"><h3>楼栋巡检</h3><span>选择楼栋查看三维模型</span></div>
+      <div id="buildings"></div>
+      <div class="extra"><button id="shared"><i data-icon="layers"></i>园区及周边图<span></span><i data-icon="right"></i></button></div>
+    </aside>
+  </main>
+</div>
+<section id="inspector" hidden></section>
+<dialog id="gallery">
+  <div class="dialogTop"><h2><i data-icon="camera"></i>影像图库</h2><span id="total"></span>
+    <button class="connect border"><i data-icon="folder"></i><span>连接原片</span></button>
+    <button class="close" aria-label="关闭图库"><i data-icon="close"></i></button>
+  </div>
+  <div class="filters">
+    <select id="which" aria-label="选择楼栋"></select>
+    <select id="facade" aria-label="选择立面"></select>
+    <select id="flight" aria-label="航次筛选"></select>
+    <select id="present" aria-label="文件可用性"><option value="">全部照片</option><option value="packed">内置示例</option><option value="linked">已连接原片</option></select>
+    <input type="search" id="query" aria-label="搜索照片" placeholder="搜索文件名或序号">
+  </div>
+  <div id="tiles"></div>
+    <div id="paging"><span>示例图已内置，可连接同名的本地文件。</span>
+     <button id="prevPage" class="border">上一页</button><input type="number" id="page" aria-label="跳转页码" min="1"><b></b><button id="nextPage" class="border">下一页</button>
+  </div>
+</dialog>
+<dialog id="viewer">
+  <div class="dialogTop"><h3 id="imageName"></h3><span id="counter"></span>
+    <button class="close" aria-label="关闭照片"><i data-icon="close"></i></button>
+  </div>
+  <div id="photo"><canvas id="photoCanvas" aria-label="航片放大与平移"></canvas>
+    <div id="missing" hidden><p>当前显示缩略图，连接照片目录后可查看高清原片。</p><button class="connect"><i data-icon="folder"></i><span>连接原片</span></button></div>
+    <button id="left" aria-label="上一张"><i data-icon="left"></i></button>
+    <button id="right" aria-label="下一张"><i data-icon="right"></i></button>
+    <div id="toolbar"><button id="shrink" title="缩小"><i data-icon="minus"></i></button><output>100%</output><button id="grow" title="放大"><i data-icon="plus"></i></button><button id="fit" title="适应窗口"><i data-icon="focus"></i></button></div>
+  </div>
+  <div class="bottom"><div><b id="source"></b><p id="meta"></p></div><select id="target" aria-label="标注所属楼栋"></select><button id="add" class="primary">新增标注</button></div>
+</dialog>
+<dialog id="about">
+ <div class="dialogTop"><h2>项目与数据说明</h2><button class="close" aria-label="关闭说明"><i data-icon="close"></i></button></div>
+ <article>
+    <h3>示例范围</h3><p>此演示使用三栋虚构建筑的示意图和合成纹理。模型、影像和预置标注均不表示实际现场情况。</p>
+    <h3>影像与记录</h3><p>打开图库，选择楼栋和图像后新增标注。模型、地图及点位仅用于演示交互，不可用于测量。</p>
+    <p>“连接原片”只在当前浏览器中按目录内的文件名匹配，不会将文件上传或复制到仓库。</p>
+    <p>标注保存在当前浏览器，按楼栋分别备份。示例版备份仅供示例版使用。</p>
+ </article>
+</dialog>
+<input id="dir" type="file" webkitdirectory multiple hidden>
+<div id="notice" role="status" hidden></div>
+<script src="catalog.js"></script>
+<script src="map.js"></script>
+<script src="inspect/evidence.js"></script>
+<script src="park.js"></script>
+</body>
+</html>
